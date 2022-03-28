@@ -4,22 +4,31 @@ This repository contains the files and documentations of the reproducibility pro
 
 We will start by presenting the scope and focus of the original paper, in [**Paper Description**](#paper-description), followed by an explanation of the previously available code [**Previously available code**](#previously-available-code) and the dataset organization [**Dataset description**](#dataset-description). We will then move on to the work done in our reproducibility work, the advances and scripts we developed in an attempt to reproduce the results as well as the final takeaways from the project [**Work done**](#work-done-in-the-project).
 
+***
+
 ## Paper Description
 
 The reproduced paper, **"High Speed and High Dynamic Range Video with an Event Camera""** ([ref](https://arxiv.org/abs/1906.07165)) aims to develop a deep neural network for converting the data recorded by an event-based camera into a frame-by-frame video, as recorded by usual cameras. Event cameras measure changes in intensity in the form of asynchronous pixel-wise events, which encode the time, pixel location of the change and polarity of the brightness change. Such cameras provide much higher dynamic range than normal cameras, are robust to motion blur and present a latency in the order of microseconds.
 
 However, the reconstruction of images from a stream of events is a difficult problem due to noise and differences in sensitivity between the regions of the camera's sensor. The authors propose a U-Net-like architecture ([ref](https://link-springer-com.tudelft.idm.oclc.org/chapter/10.1007/978-3-319-24574-4_28)) for reconstructing the images from event information encoded in tensors, as described in [incoming sections](#dataset-description).
 
-
+![Network](https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/Images_for_wiki/Network.png)
+Fig. 1 Network architecture as described in the [paper](https://arxiv.org/abs/1906.07165), with 3 encoder and decoder layers, 2 residual blocks and a head and tail convolutional blocks. Skip connections are considered between symmetric layers. Each encoder block (b) is composed by a downsampling convolutional block with a stride of 2 and a recurrent convolutional LSTM block.
 
 ## Previously available code
 
-The authors had their code openly available on [GitHub](https://github.com/uzh-rpg/rpg_e2vid), the code was neatly organized, and provided with scripts for running ...
+The authors had their code openly available on [GitHub](https://github.com/uzh-rpg/rpg_e2vid), the code was neatly organized, and provided with scripts for running a demonstration of the network, using a pre-trained classifier and a toy dataset. The repository also contained the necessary files for fully instantiating the [network](https://github.com/Ruben-MR/E2VID-repro-G36/tree/main/model), with the hyperparameters described in the paper. It also contained a number of util classes for event tensor preprocessing and post-processing, even beyond the scope of the modifications stated in the original paper. In particular, in addition to the [EventPreprocessor](https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/utils/inference_utils.py#L56) and [Intensity Rescaler](https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/utils/inference_utils.py#L112) classes defined in the paper, it also included others, such as an [Unsharp Mask Filter](https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/utils/inference_utils.py#L260) or [CropParameters](https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/utils/inference_utils.py#L310) which were not mentioned in the paper but were used in the sample [reconstruction class](https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/image_reconstructor.py).
+
+The remaining code was provided specifically for running the demo of the reconstruction or for integration of the system with ROS, which was not particularly relevant for our purpose.
 
 ## Dataset description
 
-The dataset used by the authors is also openly available on the project's webpage on ETH's website [see here](https://rpg.ifi.uzh.ch/E2VID.html). The dataset ...
+The dataset used by the authors is also openly available on the project's webpage on ETH's website [see here](https://rpg.ifi.uzh.ch/E2VID.html). The dataset was manually created by the authors by recording images from the MS-COCO dataset ([ref](https://link-springer-com.tudelft.idm.oclc.org/chapter/10.1007/978-3-319-10602-1_48)) with an event camera while moving it with respect to the image.
+
+The authors reported a total of 1000 sequences, split in training and validations sets of size 950 and 50, respectively, which were located under a subfolder within the folder corresponding to each sequence. Each sequence was approximately 2 seconds in duration and contained 50-60 ground-truth frames. In addition to the frames subfolder, another two subfolders were found for every sequence, one of them containing the flow tensors obtained from FlowNet2 ([see ref](https://openaccess.thecvf.com/content_cvpr_2017/html/Ilg_FlowNet_2.0_Evolution_CVPR_2017_paper.html)); and the other containing the event tensors themselves.
+
+The flow tensors were required for performing the conversion of the frame at a certain timestep to the following one, as required for the temporal consistency term of the loss function defined by the authors. The event tensors, on the other hand, were provided already formatted according to the description provided in section 3.2 of the original paper, using 5 temporal bins and gathering the events recorded at approximately every 0.033 seconds, in order to match with the frame rate of the ground-truth images. Consequently, every event input tensor was of size 5x180x240, matching with the size of the event camera sensor.
 
 ## Work done in the project
 
-With all this, we had to develop a way to first load the data for feeding the network, as well as for computing the custom loss function defined by the authors. ...
+Considering all this, the objective of the reproducibility project was to determine whether the results obtained by the authors were, indeed, reproducible. However, the extensive training of the network over the entire training data (including possible perturbations at the input) and the lack of code for loading the data, defining the loss function and training the network (which proved to be non-trivial), forced us to attempting to reproduce the results using a smaller subset of the training data and training for a smaller number of epochs.
