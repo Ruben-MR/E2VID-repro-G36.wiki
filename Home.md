@@ -6,7 +6,11 @@ We will start by presenting the scope and focus of the original paper, in [**Pap
 
 ## Paper Description
 
-The reproduced paper, **"High Speed and High Dynamic Range Video with an Event Camera""** ([ref](https://arxiv.org/abs/1906.07165)) aims to develop a deep neural network for converting the data recorded by an event-based camera into a frame-by-frame video, as recorded by usual cameras. CONTINUE
+The reproduced paper, **"High Speed and High Dynamic Range Video with an Event Camera""** ([ref](https://arxiv.org/abs/1906.07165)) aims to develop a deep neural network for converting the data recorded by an event-based camera into a frame-by-frame video, as recorded by usual cameras. Event cameras measure changes in intensity in the form of asynchronous pixel-wise events, which encode the time, pixel location of the change and polarity of the brightness change. Such cameras provide much higher dynamic range than normal cameras, are robust to motion blur and present a latency in the order of microseconds.
+
+However, the reconstruction of images from a stream of events is a difficult problem due to noise and differences in sensitivity between the regions of the camera's sensor. The authors propose a U-Net-like architecture ([ref](https://link-springer-com.tudelft.idm.oclc.org/chapter/10.1007/978-3-319-24574-4_28)) for reconstructing the images from event information encoded in tensors, as described in [incoming sections](#dataset-description).
+
+
 
 ## Previously available code
 
