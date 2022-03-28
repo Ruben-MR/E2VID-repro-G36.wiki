@@ -15,11 +15,15 @@ However, the reconstruction of images from a stream of events is a difficult pro
 ![Network](https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/Images_for_wiki/Network.png)
 Fig. 1 Network architecture as described in the [paper](https://arxiv.org/abs/1906.07165), with 3 encoder and decoder layers, 2 residual blocks and a head and tail convolutional blocks. Skip connections are considered between symmetric layers. Each encoder block (b) is composed by a downsampling convolutional block with a stride of 2 and a recurrent convolutional LSTM block.
 
+***
+
 ## Previously available code
 
 The authors had their code openly available on [GitHub](https://github.com/uzh-rpg/rpg_e2vid), the code was neatly organized, and provided with scripts for running a demonstration of the network, using a pre-trained classifier and a toy dataset. The repository also contained the necessary files for fully instantiating the [network](https://github.com/Ruben-MR/E2VID-repro-G36/tree/main/model), with the hyperparameters described in the paper. It also contained a number of util classes for event tensor preprocessing and post-processing, even beyond the scope of the modifications stated in the original paper. In particular, in addition to the [EventPreprocessor](https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/utils/inference_utils.py#L56) and [Intensity Rescaler](https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/utils/inference_utils.py#L112) classes defined in the paper, it also included others, such as an [Unsharp Mask Filter](https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/utils/inference_utils.py#L260) or [CropParameters](https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/utils/inference_utils.py#L310) which were not mentioned in the paper but were used in the sample [reconstruction class](https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/image_reconstructor.py).
 
 The remaining code was provided specifically for running the demo of the reconstruction or for integration of the system with ROS, which was not particularly relevant for our purpose.
+
+***
 
 ## Dataset description
 
@@ -27,8 +31,36 @@ The dataset used by the authors is also openly available on the project's webpag
 
 The authors reported a total of 1000 sequences, split in training and validations sets of size 950 and 50, respectively, which were located under a subfolder within the folder corresponding to each sequence. Each sequence was approximately 2 seconds in duration and contained 50-60 ground-truth frames. In addition to the frames subfolder, another two subfolders were found for every sequence, one of them containing the flow tensors obtained from FlowNet2 ([see ref](https://openaccess.thecvf.com/content_cvpr_2017/html/Ilg_FlowNet_2.0_Evolution_CVPR_2017_paper.html)); and the other containing the event tensors themselves.
 
-The flow tensors were required for performing the conversion of the frame at a certain timestep to the following one, as required for the temporal consistency term of the loss function defined by the authors. The event tensors, on the other hand, were provided already formatted according to the description provided in section 3.2 of the original paper, using 5 temporal bins and gathering the events recorded at approximately every 0.033 seconds, in order to match with the frame rate of the ground-truth images. Consequently, every event input tensor was of size 5x180x240, matching with the size of the event camera sensor.
+The flow tensors were required for performing the conversion of the frame at a certain timestep to the following one, as required for the temporal consistency term of the loss function defined by the authors. The event tensors, on the other hand, were provided already formatted according to the description provided in section 3.2 of the original paper, using 5 temporal bins and gathering the events recorded at approximately every 0.033 seconds, in order to match with the frame rate of the ground-truth images. Consequently, every event input tensor was of size 5x180x240, matching with the size of the event camera sensor. The data structure, therefore, is as follows:
+
++ ecoco_depthmaps_test
+  + train
+    + sequence_0000000000
+      + flow (containing the flow tensors)
+      + frames (containing the ground-truth frames)
+      + VoxelGrid-betweenframes-5 (event tensors)
+    + ...
+    + sequence_0000000949
+  + validation
+    + sequence_0000000950
+    + ...
+    + sequence_0000000999
+
+***
 
 ## Work done in the project
 
 Considering all this, the objective of the reproducibility project was to determine whether the results obtained by the authors were, indeed, reproducible. However, the extensive training of the network over the entire training data (including possible perturbations at the input) and the lack of code for loading the data, defining the loss function and training the network (which proved to be non-trivial), forced us to attempting to reproduce the results using a smaller subset of the training data and training for a smaller number of epochs.
+
+### Loading the data
+
+In order to load the data and being able to properly define our own version of the DataSet class required for pytorch's DataLoader, we created a number of function that load the flowmaps, event tensors and frames from a specific sequence and for a specific sequence duration/length.
+
+### Defining the loss function
+
+The loss function, as hinted above, was not provided by the authors themselves in their repository. The function was extensively described in the paper but its implementation, due to the incorporation of flowmap warping, posed some challenges in their creation.
+
+### Defining the training loop
+
+
+
