@@ -2,7 +2,9 @@ Welcome to the E2VID-repro-G36 wiki!
 
 This repository contains the files and documentations of the reproducibility project carried out by Group 36 for the Deep Learning course from TUD (academic course 2021/22). The project focuses on the work done in **High Speed and High Dynamic Range Video with an Event Camera** by H. Rebecq et al. ([ref](https://arxiv.org/abs/1906.07165)).
 
-We will start by presenting the scope and focus of the original paper, in [**Paper Description**](#paper-description), followed by an explanation of the previously available code [**Previously available code**](#previously-available-code) and the dataset organization [**Dataset description**](#dataset-description). We will then move on to the work done in our reproducibility work, the advances and scripts we developed in an attempt to reproduce the results as well as the final takeaways from the project [**Work done**](#work-done-in-the-project).
+***WE SHOULD ADDRESS HERE THE RELEVANCE OF DOING A REPRODUCIBILITY PROJECT***
+
+We will start by presenting the scope and focus of the original paper, in [**Paper Description**](#paper-description), followed by an explanation of the previously available code [**Previously available code**](#previously-available-code) and the dataset organization [**Dataset description**](#dataset-description). We will then move on to the work done in our reproducibility work, the advances and scripts we developed in an attempt to reproduce the results [**Work done**](#work-done-in-the-project) and finish with the final takeaways from the project and comparison with the results from the authors in the [**Conclusion**](#conclusion).
 
 ***
 
@@ -62,5 +64,7 @@ The loss function, as hinted above, was not provided by the authors themselves i
 
 ### Defining the training loop
 
+
+## Conclusion
 
 
