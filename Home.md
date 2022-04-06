@@ -2,7 +2,7 @@ Welcome to the E2VID-repro-G36 wiki!
 
 This repository contains the files and documentations of the reproducibility project carried out by Group 36 for the Deep Learning course from TUD (academic course 2021/22). The project focuses on the work done in **High Speed and High Dynamic Range Video with an Event Camera** by H. Rebecq et al. ([ref](https://arxiv.org/abs/1906.07165)).
 
-***WE SHOULD ADDRESS HERE THE RELEVANCE OF DOING A REPRODUCIBILITY PROJECT***
+Over the last years, the amount of scientific papers within the field of Deep Learning has grown drastically. However, as some authors have pointed out, many times it is impossible to reproduce the results of the paper, either because of lack of code available, or because it is incomplete. Science has always built itself upon reproducible experiments, used for double-checking the validity of the experiment and corroborating the results. If such reproduction cannot be performed, it is impossible to know about the veracity of the claims or to further build upon the project, for it is impossible to further test and evaluate the solution. It is for such reason that reproducibility projects are critical in the Deep Learning field, which such volume of projects and articles, it is important to shed light on the veracity and reproduction of the results and to further test their robustness and capabilities.
 
 We will start by presenting the scope and focus of the original paper, in [**Paper Description**](#paper-description), followed by an explanation of the previously available code [**Previously available code**](#previously-available-code) and the dataset organization [**Dataset description**](#dataset-description). We will then move on to the work done in our reproducibility work, the advances and scripts we developed in an attempt to reproduce the results [**Work done**](#work-done-in-the-project) and finish with the final takeaways from the project and comparison with the results from the authors in the [**Conclusion**](#conclusion).
 
@@ -10,9 +10,9 @@ We will start by presenting the scope and focus of the original paper, in [**Pap
 
 ## Paper Description
 
-The reproduced paper, **"High Speed and High Dynamic Range Video with an Event Camera""** ([ref](https://arxiv.org/abs/1906.07165)) aims to develop a deep neural network for converting the data recorded by an event-based camera into a frame-by-frame video, as recorded by usual cameras. Event cameras measure changes in intensity in the form of asynchronous pixel-wise events, which encode the time, pixel location of the change, and polarity of the brightness change. Such cameras provide much higher dynamic range than normal cameras, are robust to motion blur, and present a latency in the order of microseconds.
+The reproduced paper, **"High Speed and High Dynamic Range Video with an Event Camera""** ([ref](https://arxiv.org/abs/1906.07165)) aims to develop a deep neural network for converting the data recorded by an event-based camera into a frame-by-frame video, as recorded by usual cameras. Event cameras measure changes in intensity in the form of asynchronous pixel-wise events, which encode the time, pixel location of the change, and polarity of the brightness change. Such cameras provide much higher dynamic range than normal cameras, are robust to motion blur, and present a latency in the order of microseconds, enabling the creation of slow motion videos.
 
-However, the reconstruction of images from a stream of events is a difficult problem due to noise and sensitivity differences between regions of the camera's sensor. The authors propose a U-Net-like architecture ([ref](https://link-springer-com.tudelft.idm.oclc.org/chapter/10.1007/978-3-319-24574-4_28)) for reconstructing the images from event information encoded in tensors, as described in [incoming sections](#dataset-description).
+However, the reconstruction of images from a stream of events is a difficult problem due to noise and sensitivity differences between regions of the camera's sensor. The authors propose a U-Net-like architecture ([ref](https://link-springer-com.tudelft.idm.oclc.org/chapter/10.1007/978-3-319-24574-4_28)) for reconstructing the images from event information encoded in tensors, as described in [incoming sections](#dataset-description). The tensors are then fed into the network, which using the recurrent architecture depicted below, is capable of establishing the relationship between the previous hidden state of the network and the current input in order to generate a prediction.
 
 ![Network](https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/Images_for_wiki/Network.png)
 Fig. 1 Network architecture as described in the [paper](https://arxiv.org/abs/1906.07165), with 3 encoder and decoder layers, 2 residual blocks and a head and tail convolutional blocks. Skip connections are considered between symmetric layers. Each encoder block (b) is composed by a down-sampling convolutional block with a stride of 2 and a recurrent convolutional LSTM block.
@@ -21,9 +21,9 @@ Fig. 1 Network architecture as described in the [paper](https://arxiv.org/abs/19
 
 ## Previously available code
 
-The authors released their code on [GitHub](https://github.com/uzh-rpg/rpg_e2vid), the code was neatly organized, and provided with scripts for running a demonstration of the network, using a pre-trained classifier and a toy dataset (although the latter was formatted in a way different to that of the original dataset, which complicated the task of reading and comprehending the dataset). The repository also contained the necessary files for fully instantiating the [network](https://github.com/uzh-rpg/rpg_e2vid/tree/master/model), with the hyperparameters described in the paper. 
+The authors released their code on [GitHub](https://github.com/uzh-rpg/rpg_e2vid), the code was neatly organized, and provided with scripts for running a demonstration of the network, using a pre-trained classifier and a toy dataset (although the latter was formatted in a way different to that of the original dataset, which complicated the task of reading and comprehending the original dataset). The repository also contained the necessary files for fully instantiating the [network](https://github.com/uzh-rpg/rpg_e2vid/tree/master/model), with the hyperparameters described in the paper. 
 
-It also contained a number of utility classes for event tensor preprocessing and post-processing, even beyond the scope of the modifications stated in the original paper. In particular, in addition to the [EventPreprocessor](https://github.com/uzh-rpg/rpg_e2vid/blob/master/utils/inference_utils.py#L56) and [Intensity Rescaler](https://github.com/uzh-rpg/rpg_e2vid/blob/master/utils/inference_utils.py#L112) classes defined in the paper, it also included others, such as an [Unsharp Mask Filter](https://github.com/uzh-rpg/rpg_e2vid/blob/master/utils/inference_utils.py#L260) or [CropParameters](https://github.com/uzh-rpg/rpg_e2vid/blob/master/utils/inference_utils.py#L310), which were not mentioned in the paper but were used in the sample [reconstruction class](https://github.com/uzh-rpg/rpg_e2vid/blob/master/image_reconstructor.py).
+It also contained a number of utility classes for event tensor preprocessing and post-processing, some beyond the scope of the modifications stated in the original paper and some of them missing (such as the data augmentation techniques used, such as random cropping and image rotation). In particular, in addition to the [EventPreprocessor](https://github.com/uzh-rpg/rpg_e2vid/blob/master/utils/inference_utils.py#L56) and [Intensity Rescaler](https://github.com/uzh-rpg/rpg_e2vid/blob/master/utils/inference_utils.py#L112) classes defined in the paper, it also included others, such as an [Unsharp Mask Filter](https://github.com/uzh-rpg/rpg_e2vid/blob/master/utils/inference_utils.py#L260) or [CropParameters](https://github.com/uzh-rpg/rpg_e2vid/blob/master/utils/inference_utils.py#L310), which were not mentioned in the paper but were used in the sample [reconstruction class](https://github.com/uzh-rpg/rpg_e2vid/blob/master/image_reconstructor.py).
 
 The remaining code was provided specifically for running the demo of the reconstruction or for integration of the system with ROS, which was not particularly relevant for our purpose.
 
@@ -54,21 +54,34 @@ The flow tensors were required for performing the conversion of the frame at a c
 
 ## Work done in the project
 
-Considering all this, the objective of the reproducibility project was to determine whether the results obtained by the authors were, indeed, reproducible. However, the extensive training of the network over the entire training data (including possible perturbations at the input) and the lack of code for loading the data, defining the loss function and training the network (which proved to be non-trivial), forced us to attempting to reproduce the results using a smaller subset of the training data and training for a smaller number of epochs.
+Considering all this, the objective of the reproducibility project was to determine whether the results obtained by the authors were, indeed, reproducible. The extensive training of the network in the original paper (including possible perturbations at the input) and the lack of code for loading the data, defining the loss function and training the network (which proved to be non-trivial) made it impossible to undergo a full replication of the results. Instead, we aimed to reproduce the results using a smaller subset of the training data and for a smaller number of epochs. In particular, we performed different tests in which we evaluated the changes in performance of the solution for different lengths of the unrolled network (for which we rented a more powerful GPU from a public server). Also, we performed some robustness of the solution to the learning rate, since it was a major hyperparameter for which the authors did not verify the robustness of the network. Finally, we performed an additional "hyperparameter" check by altering the different components used in the post-processing of the network's output during training. In particular, we tried with different combinations of the IntensityRescaler and the UnsharpMaskFilter classes.
 
 ### Loading the data
 
-In order to load the data and being able to properly define our own version of the DataSet class required for pytorch's DataLoader, we created a number of functions that load the flowmaps, event tensors and frames from a specific sequence and for a specific sequence duration/length. One DataSet class was created for the train set and another for the validation set. The indexation needs to be numerical and so, we had to come up with a way for indexing sequences organized in folders in a numerical way. 
+In order to load the data and being able to properly define our own version of the DataSet class required for pytorch's DataLoader, we created a number of functions that load the flowmap tensors, event tensors, and frames from a specific sequence and for a specific sequence duration/length. One DataSet class was created for the train set and another for the validation set. The indexation needs to be numerical and so, we had to come up with a way for indexing sequences organized in folders in a numerical way.
+
+In order to train the recurrent network, it needs to be unrolled for a certain number of timesteps. The authors used a sequence length of 40 timesteps, but due to hardware limitations, we were limited to a sequence length of 8 timesteps. Coming back to the data loading, this means that all tensors and images had to be loaded as 4-dimensional tensors, of shapes:
+
+- [T, 5, 180, 240] for the event tensors.
+- [T+1, 1, 180, 240] for the images.
+- [T, 2, 180, 240] for the flow maps.
+
+In which T is the number of timesteps in which the network is unrolled. Notice that, while the images have a single channel (grayscale) and the event tensors have as many channels as bins (see [Dataset description](#dataset-description)), the flow tensors have one channel for indicating the shift of the pixel in the X direction, and another channel for the Y direction. Also, since both event tensors and flow maps "interpolate" between consecutive images, an additional "initial" image had to be loaded.
+
+Having said that, and the fact that each sequence contained about 50 images/event tensors (which we later on discovered that was not the case), we decided to implement the dataset in such a way that it could be setup to make use of the same sequence multiple times. Considering that we had 950 sequences, we created two parameters that enabled the DataLoader to index beyond that value and in doing so, retrieving posterior parts of the sequence. In particular, given a certain index:
+
+- Sequence to access = mod(idx, 950)
+- First tensor to load = start_idx + shift * floor(idx, 950)
+
+In which the **start_idx** is a pre-defined parameter specifying the first element of the sequence to use and **shift** is the number of tensors/frames skipped on every access to the sequence. As an example, index 2341 would access sequence 441 and would retrieve the tensors relative to frames [16, 24) (given start_idx = 0, shift and sequence length = 8).
 
 ### Defining the loss function
 
-The loss function, as hinted above, was not provided by the authors themselves in their repository. The function was extensively described in the paper, but its implementation, due to the incorporation of flowmap warping, posed some challenges in their creation. 
+The loss function, as hinted above, was not provided by the authors themselves in their repository. The function was extensively described in the paper, but its implementation, due to the incorporation of flow map warping, posed some challenges in their creation. 
 
-Another factor that affected the outcomes of our reproduction was the fact that the authors did not consider the temporal consistency term in the loss function for the first two iterations of each sequence's prediction. Considering that the authors unrolled the network for 40 timesteps, it is understandable that they could afford to do that. However, as we will comment in the following section, training the network for such a large number of timesteps proved impossible due to limited hardware capacity, and 2 timesteps became a fraction of the sequence duration that was difficult to neglect.
+Another factor that affected the outcomes of our reproduction was the fact that the authors did not consider the temporal consistency term in the loss function for the first two iterations of each sequence's prediction. Considering that the authors unrolled the network for 40 time steps, it is understandable that they could afford to do that. However, with the reduced length of the sequences, 2 time steps became a fraction of the sequence duration that was difficult to neglect.
 
 ### Defining the training loop
-
-Considering the recurrent nature of the network, the training loop had to be defined in such a way that not single event tensors, but consecutive event tensor would be fed to the network, so that it could properly learn to consider previous output (more concretely, previous hidden states) in the computation of subsequent outputs. It is for such reason that data would be fed to the network in the form of 5-dimensional tensors of dimensions **(batch_size x sequence_length x num_bins x height x width)**, in which *num_bins* is equal to 5, as indicated in previous sections.
 
 During the implementation of the training loop we encountered a number of problems that we would like to mention:
 
@@ -77,6 +90,20 @@ During the implementation of the training loop we encountered a number of proble
 - Secondly, we tried to integrate the preprocessing and rescaling functions ([EventPreprocessor](https://github.com/uzh-rpg/rpg_e2vid/blob/master/utils/inference_utils.py#L56) and [Intensity Rescaler](https://github.com/uzh-rpg/rpg_e2vid/blob/master/utils/inference_utils.py#L112)). We found out that the latter converted the rescaled images into unsigned char tensors and so, modifications had to be done to preserve the datatype for the loss computation. We suppose that such conversion was introduced for image plotting in the demonstration script. However, this hampered its use (without modification) for training the network.
 
 - Thirdly, we encountered an error related to unmatching dimensions of the skip connections. After some inspection, we managed to solve the issue by applying a padding to the input event tensors using the [CropParameters](https://github.com/uzh-rpg/rpg_e2vid/blob/master/utils/inference_utils.py#L310) class and later on cropping the output image, in a similar way to that of the [reconstruction class](https://github.com/uzh-rpg/rpg_e2vid/blob/master/image_reconstructor.py) provided by the authors. We verified that, indeed, the event tensors changed their shape from [B, T, 5, 180, 240] to [B, T, 5, 184, 240] and that this was ultimately affecting the calculation of the input and output sizes of the encoders and decoders. However, there is no mention of such padding in the original paper, which causes some confusion about whether the use of such class is required during training or only for the demonstration.
+
+- Fourthly, we attempted to make a run over the data trying to use as much information from the dataset as the original authors and so, we attempted to make use of the information from the first 40 frames of each sequence by loading in 5 sub-sequences of 8 frames and a shift of 8 (see [Loading the data](#loading-the-data)). We encountered that one of the sequences was actually 36 frames long, which raises the question about how did they handle this exception in the original training process.
+
+### Results
+
+#### Performance variations depending on unrolling length
+
+
+#### Robustness to learning rate
+
+
+#### Performance variations with respect to the post-processing blocks
+
+
 
 ## Conclusion
 
