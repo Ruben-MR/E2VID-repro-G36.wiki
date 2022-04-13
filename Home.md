@@ -16,7 +16,12 @@ However, the reconstruction of images from a stream of events is a difficult pro
 
 INSERT A MORE EXTENSIVE DESCRIPTION OF HOW THEY IMPLEMENT THE SOLUTION AND CREATE THE EVENT TENSORS, MAKE REFERENCES TO THE DIFFERENT CLASSES IN THE ORIGINAL REPOSITORY AND INSERT SOME MORE EQUATIONS AND IMAGES
 
-Essentially, the task at hand is to produce a sequence of image reconstructions from a sequence of events. 
+Essentially, the task at hand is to produce a sequence of image reconstructions from a sequence of events. An event indicates a change in light intensity at a given position in an image. Events are fully specified by 3 terms:
+1. the pixelwise position of the intensity change
+2. the direction of change (positive or negative, also referred to as the polarity of the event)
+3. the precise time of the occurence of the event
+
+
 
 ![Network](https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/Images_for_wiki/Network.png)
 Fig. 1 Network architecture as described in the [paper](https://arxiv.org/abs/1906.07165), with 3 encoder and decoder layers, 2 residual blocks and a head and tail convolutional blocks. Skip connections are considered between symmetric layers. Each encoder block (b) is composed by a down-sampling convolutional block with a stride of 2 and a recurrent convolutional LSTM block.
