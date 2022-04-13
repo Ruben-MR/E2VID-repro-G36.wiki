@@ -94,8 +94,9 @@ Another factor that affected the outcomes of our reproduction was the fact that 
 
 ### Defining the training loop
 
-The training loop was created according to the current implementation of the forward pass of the network and the particular requirements for training a recurrent network, that is, feeding the sequence data timestep by timestep and accumulating the loss for each output. The training function was defined as [training_loop](https://github.com/Ruben-MR/E2VID-repro-G36/blob/only_pad_events/utils/train_utils.py#L161). 
-After converting the event data into tensor and wrapping them into the dataloader, we load a mini-batch of event tensor and performing the training epoch. Before feeding them into the model, wew first
+The training loop was created according to the current implementation of the forward pass of the network and the particular requirements for training a recurrent network, that is, feeding the sequence data timestep by timestep and accumulating the loss for each output. 
+
+The training function was defined as [training_loop](https://github.com/Ruben-MR/E2VID-repro-G36/blob/only_pad_events/utils/train_utils.py#L161). After converting the event data into tensor and wrapping them into the dataloader, we load a mini-batch of event tensor and performing the training epoch. Before feeding them into the model, wew first
 conduct different pre-processing steps, such as padding, normalization. 
 
 A mini-batch of event tensors has shape of `[T, N, C, H, W]`, we iterate through the first dimension (time-step) of the time series. As showed in the Fig.2,
