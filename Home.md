@@ -10,11 +10,13 @@ We will start by presenting the scope and focus of the original paper, in [**Pap
 
 ## Paper Description
 
-The reproduced paper, **"High Speed and High Dynamic Range Video with an Event Camera""** ([ref](https://arxiv.org/abs/1906.07165)) aims to develop a deep neural network for converting the data recorded by an event-based camera into a frame-by-frame video, as recorded by usual cameras. Event cameras measure changes in intensity in the form of asynchronous pixel-wise events, which encode the time, pixel location of the change, and polarity of the brightness change. Such cameras provide much higher dynamic range than normal cameras, are robust to motion blur, and present a latency in the order of microseconds, enabling the creation of slow motion videos.
+The reproduced paper, **"High Speed and High Dynamic Range Video with an Event Camera"** ([ref](https://arxiv.org/abs/1906.07165)) aims to develop a deep neural network for converting the data recorded by an event-based camera into a frame-by-frame video, as recorded by usual cameras. Event cameras measure changes in intensity in the form of asynchronous pixel-wise events, which encode the time, pixel location of the change, and polarity of the brightness change. Such cameras provide much higher dynamic range than normal cameras, are robust to motion blur, and present a latency in the order of microseconds, enabling the creation of slow motion videos.
 
 However, the reconstruction of images from a stream of events is a difficult process due to noise and sensitivity differences between regions of the camera's sensor. The authors propose a U-Net-like architecture ([ref](https://link-springer-com.tudelft.idm.oclc.org/chapter/10.1007/978-3-319-24574-4_28)) for reconstructing the images from event information encoded in tensors, as described in [incoming sections](#dataset-description). The tensors are then fed into the network, which using the convolutional recurrent architecture depicted below, is capable of establishing the relationship between the previous hidden state of the network and the current input in order to generate a prediction.
 
 INSERT A MORE EXTENSIVE DESCRIPTION OF HOW THEY IMPLEMENT THE SOLUTION AND CREATE THE EVENT TENSORS, MAKE REFERENCES TO THE DIFFERENT CLASSES IN THE ORIGINAL REPOSITORY AND INSERT SOME MORE EQUATIONS AND IMAGES
+
+Essentially, the task at hand is to use a sequence of events 
 
 ![Network](https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/Images_for_wiki/Network.png)
 Fig. 1 Network architecture as described in the [paper](https://arxiv.org/abs/1906.07165), with 3 encoder and decoder layers, 2 residual blocks and a head and tail convolutional blocks. Skip connections are considered between symmetric layers. Each encoder block (b) is composed by a down-sampling convolutional block with a stride of 2 and a recurrent convolutional LSTM block.
