@@ -106,6 +106,24 @@ During the implementation of the training loop we encountered a number of proble
 
 #### Robustness to learning rate
 
+LR 0.001
+https://user-images.githubusercontent.com/61045673/163201368-c4ba8099-a564-4d33-86dd-dbafcc84f310.mp4
+
+LR 0.003
+https://user-images.githubusercontent.com/61045673/163201417-fa4b1754-4560-46b8-9a41-5051769d9686.mp4
+
+LR 0.0001
+https://user-images.githubusercontent.com/61045673/163201732-64e918a0-288a-4a7c-8ce3-02391c3b99ba.mp4
+
+LR 0.0003
+https://user-images.githubusercontent.com/61045673/163201774-fa7ad8a8-5a33-40cd-bfbf-9c725a2094bf.mp4
+
+LR 0.00001
+https://user-images.githubusercontent.com/61045673/163201830-9931a404-bb63-4c7f-b585-b9896c94de46.mp4
+
+LR 0.00003
+https://user-images.githubusercontent.com/61045673/163201885-6251928b-93b0-432e-853b-f988775deea5.mp4
+
 
 #### Performance variations with respect to the post-processing blocks
 
