@@ -100,8 +100,8 @@ The training function was defined as [training_loop](https://github.com/Ruben-MR
 conduct different pre-processing steps, such as padding, normalization. 
 
 A mini-batch of event tensors has shape of `[T, N, C, H, W]`, we iterate through the first dimension (time-step) of the time series. As showed in the Fig.2,
-We feed the time series data at current time-step `x_batch[:, t]`(`$ E_k $` in the Fig.) plus the hidden state computed at the previous iteration `hidden_states_prev` ($ s_{k-1} $ in the Fig.) in to the model and 
-compute the outputs `I_predict` ($ \hat I_k $ in the Fig.) as well as the current hidden state `hidden_states` ($ s_k $ in the Fig.). After the forward-pass, the loss is given by `loss_fn(I_predict, I_predict_previous, y_batch[:, t + 1], y_batch[:, t], rec_fun,
+We feed the time series data at current time-step `x_batch[:, t]`(`E_k` in the Fig.) plus the hidden state computed at the previous iteration `hidden_states_prev` (`s_{k-1}` in the Fig.) in to the model and 
+compute the outputs `I_predict` (`\hat{I_k}` in the Fig.) as well as the current hidden state `hidden_states` ($ s_k $ in the Fig.). After the forward-pass, the loss is given by `loss_fn(I_predict, I_predict_previous, y_batch[:, t + 1], y_batch[:, t], rec_fun,
                                     flow=flow_batch[:, t]).sum()`, where we compute the temporal consistency loss between current prediction and previous prediction
 (`I_predict` and `I_predict_previous`), the Image reconstruction loss between current prediction and the label (`I_predict` and `y_batch[:, t + 1]`). We call one gradient 
 update step at each iteration and update the model parameters. Then we keep tracking the validation loss in each epoch to make sure we are not over-fitting the training
