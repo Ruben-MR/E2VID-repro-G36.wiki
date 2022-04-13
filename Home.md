@@ -94,9 +94,20 @@ Another factor that affected the outcomes of our reproduction was the fact that 
 
 ### Defining the training loop
 
-The training loop was created according to the current implementation of the forward pass of the network and the particular requirements for training a recurrent network, that is, feeding the sequence data timestep by timestep and accumulating the loss for each output. The training function was defined as [training_loop](https://github.com/Ruben-MR/E2VID-repro-G36/blob/only_pad_events/utils/train_utils.py#L161)
+The training loop was created according to the current implementation of the forward pass of the network and the particular requirements for training a recurrent network, that is, feeding the sequence data timestep by timestep and accumulating the loss for each output. The training function was defined as [training_loop](https://github.com/Ruben-MR/E2VID-repro-G36/blob/only_pad_events/utils/train_utils.py#L161). 
+After converting the event data into tensor and wrapping them into the dataloader, we load a mini-batch of event tensor and performing the training epoch. Before feeding them into the model, wew first
+conduct different pre-processing steps, such as padding, normalization. 
 
-MAYBE A MORE IN-DEPTH EXPLANATION??
+A mini-batch of event tensors has shape of `[T, N, C, H, W]`, we iterate through the first dimension (time-step) of the time series. As showed in the Fig.2,
+We feed the time series data at current time-step `x_batch[:, t]`($E_k$ in the Fig) plus the hidden state computed at the previous iteration `hidden_states_prev` ($s_{k-1}$ in the Fig.) in to the model and 
+compute the outputs `I_predict` ($\hat I_k$ in the Fig.) as well as the current hidden state `hidden_states` ($s_k$ in the Fig.). After the forward-pass, the loss is given by `loss_fn(I_predict, I_predict_previous, y_batch[:, t + 1], y_batch[:, t], rec_fun,
+                                    flow=flow_batch[:, t]).sum()`, where we compute the temporal consistency loss between current prediction and previous prediction
+(`I_predict` and `I_predict_previous`), the Image reconstruction loss between current prediction and the label (`I_predict` and `y_batch[:, t + 1]`). We call one gradient 
+update step at each iteration and update the model parameters. Then we keep tracking the validation loss in each epoch to make sure we are not over-fitting the training
+set.
+
+![Network](https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/Images_for_wiki/Training.png)
+Fig. 2 Training pipeline described in the [paper](https://arxiv.org/abs/1906.07165)
 
 During the implementation of the training loop we encountered a number of problems that we would like to mention:
 
