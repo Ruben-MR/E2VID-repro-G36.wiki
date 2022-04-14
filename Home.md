@@ -134,6 +134,18 @@ Once we obtained a system that produced interpretable images, we tried to see wh
 
 
 
+https://user-images.githubusercontent.com/61045673/163435437-38bf9d41-5ac6-40fb-bdbd-c29e277faad8.mp4
+
+
+https://user-images.githubusercontent.com/61045673/163435486-3abc9428-90a7-43dd-967b-39843bb471da.mp4
+
+
+https://user-images.githubusercontent.com/61045673/163435538-fe70adab-1828-4cc3-8e5b-1e3e933a13f1.mp4
+
+
+https://user-images.githubusercontent.com/61045673/163435555-dccb45a6-741b-43ee-bbf0-5f3d2f7ec469.mp4
+
+
 
 
 #### Robustness to learning rate
