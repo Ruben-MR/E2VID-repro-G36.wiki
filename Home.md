@@ -165,6 +165,9 @@ It must be noted that the obtained discrepancies in loss values are not very sig
 
 ## Conclusion
 
+Our project aimed at reproducing the paper \href{https://arxiv.org/abs/1906.07165}{"High Speed and High Dynamic Range Video with an Event Camera"} by H. Rebecq et al. Due to the hardware limitations and the time constraints of the project, we had to undergo our experiments using a reduced training duration and a shorter sequence length for training the recurrent architecture.
+
+Our results on the experiments show that the current solution's contrast and dynamic range, at least for a fixed number of epochs, is slightly perturbed by the learning rate, being the value chosen by the authors the most optimal choice. With regards to the post-processing objects and the sequence length, the solution is rather robust and generates a rather invariant output to these changes. This was very surprising in the case of the sequence length, since longer sequences would allow the network to establish longer-term relationships. Considering that the network underwent a similar duration for the training regardless of the other parameters, we suspect that the training length with the corresponding data augmentation can result in improved reconstructions.
 
 ## Work distribution
 
