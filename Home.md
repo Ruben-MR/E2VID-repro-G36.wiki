@@ -14,14 +14,12 @@ The reproduced paper, **"High Speed and High Dynamic Range Video with an Event C
 
 However, the reconstruction of images from a stream of events is a difficult process due to noise and sensitivity differences between regions of the camera's sensor. The authors propose a U-Net-like architecture ([ref](https://link-springer-com.tudelft.idm.oclc.org/chapter/10.1007/978-3-319-24574-4_28)) for reconstructing the images from event information encoded in tensors, as described in [incoming sections](#dataset-description). The tensors are then fed into the network, which using the convolutional recurrent architecture depicted below, is capable of establishing the relationship between the previous hidden state of the network and the current input in order to generate a prediction.
 
-INSERT A MORE EXTENSIVE DESCRIPTION OF HOW THEY IMPLEMENT THE SOLUTION AND CREATE THE EVENT TENSORS, MAKE REFERENCES TO THE DIFFERENT CLASSES IN THE ORIGINAL REPOSITORY AND INSERT SOME MORE EQUATIONS AND IMAGES
-
 Essentially, the task at hand is to produce a sequence of image reconstructions from a sequence of events. An event indicates a change in light intensity at a given position in an image. Events are fully specified by 3 terms:
 1. the pixelwise position of the intensity change
 2. the direction of change (positive or negative, also referred to as the polarity of the event)
 3. the precise time of the occurence of the event
 
-
+Rather than feeding and processing the stream of events on an event-by-event base, the authors created their own event tensors. They gathered the events according to the time stamps of the ground truth images. They created tensors of the same dimensions as the camera sensor plus a third dimension to which they refer to as "bins". The time stamps of the events were normalized and evenly distributed throughout the bins. 
 
 ![Network](https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/Images_for_wiki/Network.png)
 Fig. 1 Network architecture as described in the [paper](https://arxiv.org/abs/1906.07165), with 3 encoder and decoder layers, 2 residual blocks and a head and tail convolutional blocks. Skip connections are considered between symmetric layers. Each encoder block (b) is composed by a down-sampling convolutional block with a stride of 2 and a recurrent convolutional LSTM block.
