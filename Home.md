@@ -145,6 +145,16 @@ It was observed that the learning rate had a small effect on the loss, as it can
 
 #### Performance variations with respect to the post-processing blocks
 
+When it comes to changes in the performance according to different post-processing applications, no particular differences could be noticed from observing the recreated videos. Quantitatively, when looking at the loss scores for each method, the best form of postprocessing seems to be the application of the intensity rescaler (IR), as can be seen in the table below. Adding the Unsharp Mask Filter (UMF) seems to systematically increase the loss (although, by a very small amount).
+
+It must be noted that the obtained discrepancies in loss values are not very significant. As a result, we conclude that the application of any forms of postprocessing is negligible (at least, for the training conditions under which we performed our experiments).
+
+| Postprocessing	| Training loss	| Validation loss	|
+|-----------------------|---------------|-----------------------|
+| IR			| 610.90	| 34.775		|
+| None			| 623.05	| 35.434		|
+| IR + UMF 		| 626.42	| 35.426		|
+| UMF			| 618.95	| 34.993		|
 
 
 ## Conclusion
