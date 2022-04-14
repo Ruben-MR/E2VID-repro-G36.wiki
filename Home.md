@@ -182,6 +182,8 @@ It must be noted that the obtained discrepancies in loss values are not very sig
 
 ## Work distribution
 
+We tried to distribute the work as much as possible, so that everyone would contribute to the documentation, code generation and experiments. The overall distribution can be seen below:
+
 Rubén Martín Rodríguez
 
 - Organization and coordination
