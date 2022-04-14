@@ -126,11 +126,25 @@ Once we obtained a system that produced interpretable images, we tried to see wh
 
 | Sequence Length       | Training loss	| Validation loss	|
 |-----------------------|---------------|-----------------------|
-| 8			| 610.90	| 34.775		|
-| 12			| 627.40	| 35.290		|
-| 16    		| 628.89        | 35.170		|
-| 20			| 643.46	| 35.110		|
-| 34			| 662.61	| 36.410		|
+| [8](https://user-images.githubusercontent.com/61045673/163201732-64e918a0-288a-4a7c-8ce3-02391c3b99ba.mp4)			| 610.90	| 34.775		|
+| [12](https://user-images.githubusercontent.com/61045673/163434790-98a3c51a-e243-4cd2-9cb7-de5f93af25c7.mp4)			| 627.40	| 35.290		|
+| [16](https://user-images.githubusercontent.com/61045673/163434837-00a3e366-c68e-4769-8893-9c0b49b9b285.mp4)    		| 628.89        | 35.170		|
+| [20](https://user-images.githubusercontent.com/61045673/163434884-7f706a5a-e8c3-4afc-9f45-f752f57d4518.mp4)			| 643.46	| 35.110		|
+| [34](https://user-images.githubusercontent.com/61045673/163434929-dcac65d3-6ab4-4ce1-bd95-31c0cb02c0f4.mp4)			| 662.61	| 36.410		|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #### Robustness to learning rate
 
@@ -153,10 +167,10 @@ It must be noted that the obtained discrepancies in loss values are not very sig
 
 | Postprocessing	| Training loss	| Validation loss	|
 |-----------------------|---------------|-----------------------|
-| [IR](https://user-images.githubusercontent.com/61045673/163428345-eb36f3f6-f0bd-4fe3-ad8b-f12de7592e9e.mp4)			| 610.90	| 34.775		|
-| [None](https://user-images.githubusercontent.com/61045673/163428482-1f53a157-de2b-4a03-8e14-5d526eca979c.mp4)		| 623.05	| 35.434		|
-| [IR + UMF](https://user-images.githubusercontent.com/61045673/163428527-c1f7120d-d0ed-46cb-8d6f-fad144dafec2.mp4) 		| 626.42	| 35.426		|
-| [UMF](https://user-images.githubusercontent.com/61045673/163428569-632f75d0-ae17-4411-85f2-79bd25527b7e.mp4)			| 618.95	| 34.993		|
+| [IR](https://user-images.githubusercontent.com/61045673/163428345-eb36f3f6-f0bd-4fe3-ad8b-f12de7592e9e.mp4)	| 610.90	| 34.775		|
+| [None](https://user-images.githubusercontent.com/61045673/163428482-1f53a157-de2b-4a03-8e14-5d526eca979c.mp4)	| 623.05	| 35.434		|
+| [IR + UMF](https://user-images.githubusercontent.com/61045673/163428527-c1f7120d-d0ed-46cb-8d6f-fad144dafec2.mp4) | 626.42	| 35.426		|
+| [UMF](https://user-images.githubusercontent.com/61045673/163428569-632f75d0-ae17-4411-85f2-79bd25527b7e.mp4)	| 618.95	| 34.993		|
 
 
 
