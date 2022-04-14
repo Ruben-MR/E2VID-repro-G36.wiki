@@ -123,6 +123,8 @@ We performed our experiments using a reduced setup/recipe to that of the authors
 
 Once we obtained a system that produced interpretable images, we tried to see whether different learning rates and post-processing objects would alter the performance of the results. Additionally, we tried to improve the quality of our reconstruction by increasing the length of the sequence, for which we rented a GPU on a public server. Despite all our efforts, however, we did not succeed at recreating the level of detail of the original authors, nor managed to remove some additional artifacts from the reconstruction.
 
+Please note that some of the videos link to our own repository and need to be downloaded for visualization. We apologize for this, but GitHub seems to have a limit on the amount of media content the wiki page can hold, so we deemed it more relevant to prioritize the learning rate videos, which yielded larger differences.
+
 ### Performance variations depending on unrolling length
 
 
@@ -130,10 +132,10 @@ Once we obtained a system that produced interpretable images, we tried to see wh
 | Sequence Length       | Training loss	| Validation loss	|
 |-----------------------|---------------|-----------------------|
 | [8](https://user-images.githubusercontent.com/61045673/163201732-64e918a0-288a-4a7c-8ce3-02391c3b99ba.mp4)			| 610.90	| 34.775		|
-| [12](https://user-images.githubusercontent.com/32171451/163448710-2720d055-628d-4b62-870b-af72287c9f8c.mp4)			| 627.40	| 35.290		|
-| [16](https://user-images.githubusercontent.com/32171451/163448717-7053d2dc-1ebb-40ff-8a62-fd606f00b0d8.mp4)    		| 628.89        | 35.170		|
-| [20](https://user-images.githubusercontent.com/32171451/163448739-2400ff98-f11f-4469-90a0-0097decf6789.mp4)			| 643.46	| 35.110		|
-| [34](https://user-images.githubusercontent.com/32171451/163448744-d2ff321a-e8cd-4f9c-860c-7de6697c5825.mp4)			| 662.61	| 36.410		|
+| [12](https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/Images_for_wiki/60epoch_12length.mp4)			| 627.40	| 35.290		|
+| [16](https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/Images_for_wiki/60epoch_16length.mp4)    		| 628.89        | 35.170		|
+| [20](https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/Images_for_wiki/60epoch_20length.mp4)			| 643.46	| 35.110		|
+| [34](https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/Images_for_wiki/60epoch_length34.mp4)			| 662.61	| 36.410		|
 
 ### Robustness to learning rate
 
@@ -156,10 +158,10 @@ It must be noted that the obtained discrepancies in loss values are not very sig
 
 | Postprocessing	| Training loss	| Validation loss	|
 |-----------------------|---------------|-----------------------|
-| [IR](https://user-images.githubusercontent.com/32171451/163448969-224274fe-9f91-42c6-9dc0-379c5c59ae07.mp4)	| 610.90	| 34.775		|
-| [None](https://user-images.githubusercontent.com/32171451/163448976-e5e02d04-e22b-45f5-a3ad-e8f336d5bcc7.mp4)	| 623.05	| 35.434		|
-| [IR + UMF](https://user-images.githubusercontent.com/32171451/163448984-ccbcf894-a1a5-4ca4-b9bf-4dada636b678.mp4) | 626.42	| 35.426		|
-| [UMF](https://user-images.githubusercontent.com/32171451/163448991-f918267b-76d9-4194-98be-efabf8e4aa14.mp4)	| 618.95	| 34.993		|
+| [IR](https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/Images_for_wiki/noUMF_IR.mp4)	| 610.90	| 34.775		|
+| [None](https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/Images_for_wiki/noUMF_no_IR.mp4)	| 623.05	| 35.434		|
+| [IR + UMF](https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/Images_for_wiki/UMF_IR.mp4) | 626.42	| 35.426		|
+| [UMF](https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/Images_for_wiki/UMF_no_IR.mp4)	| 618.95	| 34.993		|
 
 ## Conclusion
 
