@@ -127,20 +127,10 @@ Once we obtained a system that produced interpretable images, we tried to see wh
 | Sequence Length       | Training loss	| Validation loss	|
 |-----------------------|---------------|-----------------------|
 | [8](https://user-images.githubusercontent.com/61045673/163201732-64e918a0-288a-4a7c-8ce3-02391c3b99ba.mp4)			| 610.90	| 34.775		|
-| [12](https://user-images.githubusercontent.com/61045673/163434790-98a3c51a-e243-4cd2-9cb7-de5f93af25c7.mp4)			| 627.40	| 35.290		|
-| [16](https://user-images.githubusercontent.com/61045673/163434837-00a3e366-c68e-4769-8893-9c0b49b9b285.mp4)    		| 628.89        | 35.170		|
-| [20](https://user-images.githubusercontent.com/61045673/163434884-7f706a5a-e8c3-4afc-9f45-f752f57d4518.mp4)			| 643.46	| 35.110		|
-| [34](https://user-images.githubusercontent.com/61045673/163434929-dcac65d3-6ab4-4ce1-bd95-31c0cb02c0f4.mp4)			| 662.61	| 36.410		|
-
-
-
-
-
-
-
-
-
-
+| [12](https://user-images.githubusercontent.com/61045673/163435294-e0d8798f-3a7c-477a-b76e-b645b3cee30f.mp4)			| 627.40	| 35.290		|
+| [16]()    		| 628.89        | 35.170		|
+| [20]()			| 643.46	| 35.110		|
+| [34]()			| 662.61	| 36.410		|
 
 
 
