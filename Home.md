@@ -18,15 +18,17 @@ However, the reconstruction of images from a stream of events is a difficult pro
 Fig. 1 Network architecture as described in the [paper](https://arxiv.org/abs/1906.07165), with 3 encoder and decoder layers, 2 residual blocks and a head and tail convolutional blocks. Skip connections are considered between symmetric layers. Each encoder block (b) is composed by a down-sampling convolutional block with a stride of 2 and a recurrent convolutional LSTM block.
 
 Essentially, the task at hand is to produce a sequence of image reconstructions from a sequence of events. An event indicates a change in light intensity at a given position in an image. Events are fully specified by 3 terms:
-1. the pixelwise position of the intensity change
+1. the pixel-wise position of the intensity change
 2. the direction of change (positive or negative, also referred to as the polarity of the event)
 3. the precise time of the occurence of the event
 
 Rather than feeding and processing the stream of events on an event-by-event base, the authors created their own event tensors. They gathered the events according to the time stamps of the ground truth images. They resulting tensors were of the same dimensions as the camera sensor plus a third dimension to which they refer to as "bins". First, it discretizes the duration of the N events into B temporal bins (i.e. it maps the interval [t0, tN-1] into [0, B-1]). Secondly, it rounds down the normalized timestamps to that of the corresponding bin (that is, for the i-th bin, the time will be t0+i*(interval duration)/(number bins)). Finally, it computes the time differences between the normalized timestamp and the associated bin, which is used to propagate the polarity of every event into the assigned cell and the following cell (if possible) at the location of the event in the image.
 
-The tensors are then fed to the network, which will integrate the information of the input with the hidden representation of the convolutional LSTM encoders of the network. The output will then be a frame with the same resolution as the input and similar to the one that would be obtained by a grayscale camera (although additional steps can be taken to also perform color reconstruction). Once the output is obtained, the loss function as defined by the authors will be composed of a reconstruction loss, which will measure the degree up to which the predicted image resembles the ground-truth image. This loss is computed through LPIPS ([see ref](https://pypi.org/project/lpips/)). Additionally, the authors specify a temporal consistency loss, which is used for ensuring that consecutive frames are consistent with each other (in other words, that the image at a certain timestep corresponds to a "displaced" version of the image at the previous timestep). For this purpose, the authors make us of temporal flow maps between the ground truth frames, obtained using [FlowNet2](https://openaccess.thecvf.com/content_cvpr_2017/html/Ilg_FlowNet_2.0_Evolution_CVPR_2017_paper.html). The exact expression of the temporal consistency loss can be found in the expression below:
+The tensors are then fed to the network, which will integrate the information of the input with the hidden representation of the convolutional LSTM encoders of the network. The output will then be a frame with the same resolution as the input and similar to the one that would be obtained by a grayscale camera (although additional steps can be taken to also perform color reconstruction). Once the output is obtained, the loss function as defined by the authors will be composed of a reconstruction loss, which will measure the degree up to which the predicted image resembles the ground-truth image. This loss is computed through LPIPS ([see ref](https://pypi.org/project/lpips/)). Additionally, the authors specify a temporal consistency loss, which is used for ensuring that consecutive frames are consistent with each other (in other words, that the image at a certain time step corresponds to a "displaced" version of the image at the previous time step). For this purpose, the authors make us of temporal flow maps between the ground truth frames, obtained using [FlowNet2](https://openaccess.thecvf.com/content_cvpr_2017/html/Ilg_FlowNet_2.0_Evolution_CVPR_2017_paper.html). The exact expression of the temporal consistency loss can be found in the expression below:
 
-![Temporal Consistency Loss]https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/Images_for_wiki/Loss.png)
+![Temporal Consistency Loss](https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/Images_for_wiki/Loss.png)
+
+In which I^hat_k (I^hat_k-1) is the prediction of the network at time step *k* (k-1), and *W^k_k-1* is the result of warping the image at time step *k-1* to the one at time step *k* using the corresponding flow map. In this way, the authors ensured that the resulting video will not only match the quality of the ground-truth but also that successive frames will be consistent with each other.
 
 ***
 
@@ -122,10 +124,17 @@ During the implementation of the training loop we encountered a number of proble
 
 ### Results
 
+We performed out experiments using a reduced setup/recipe to that of the authors. In the original paper, the network was unrolled for 40 time steps and trained for a total of 160 epochs, performing additional data augmentation techniques such as random cropping, random rotations and random flipping. Due to the time constraints and the hardware limitations, we performed most of our experiments with a sequence length of 8 time steps and trained for 60 epochs, which resulted in training times of 12-24 hours depending on the hardware. 
+
+Once we obtained a system that produced interpretable images, we tried to see whether different learning rates and post-processing objects would alter the performance of the results. Additionally, we tried to improve the quality of our reconstruction by increasing the length of the sequence, for which we rented a GPU on a public server. Despite all our efforts, however, we did not succeed at recreating the level of detail of the original authors, nor managed to remove some additional artifacts from the reconstruction.
+
 #### Performance variations depending on unrolling length
 
 
+
 #### Robustness to learning rate
+
+It was observed that the learning rate had a small effect on the loss, as it can be observed in the table below. The differences can be appreciated more in the corresponding videos. Smaller learning rates result in higher contrast images but showing slightly more bleeding effects and ghosting, while larger learning rates result in more saturated images, in which it is more difficult to distinguish the shapes of the objects. The learning rate chosen by the authors, therefore, seemed to be close to a "sweet spot" in which the contrast was sufficient to distinguish objects but not small enough so as to incur in bleeding edges or ghosting.
 
 [LR 0.001](https://user-images.githubusercontent.com/61045673/163201368-c4ba8099-a564-4d33-86dd-dbafcc84f310.mp4)
 [LR 0.003](https://user-images.githubusercontent.com/61045673/163201417-fa4b1754-4560-46b8-9a41-5051769d9686.mp4)
