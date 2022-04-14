@@ -194,6 +194,7 @@ Xinjie Liu
 - Training loop definition
 - Reconstruction loss definition
 - Padding input functions
-- Description of training loop for documentation
+- Description of training loop for GitHub documentation
+- Assistance in pdf documentation
 - Experiments on sequence length performance
 
