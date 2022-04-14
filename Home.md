@@ -127,7 +127,7 @@ Please note that some of the videos link to our own repository and need to be do
 
 ### Performance variations depending on unrolling length
 
-
+From a qualitative perspective, the produced video reconstructions did not result in any significant changes across varied unrolled sequence lengths. The video quality remains essentially the same, no matter the value of the parameter. It seems that increasing the sequence length does result in an increase in the value of the loss, as we can see in the table below. However, those changes are rather small, and as previously mentioned, do not result in any noticeable changes in the reconstructions.
 
 | Sequence Length       | Training loss	| Validation loss	|
 |-----------------------|---------------|-----------------------|
