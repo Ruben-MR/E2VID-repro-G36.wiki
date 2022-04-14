@@ -159,10 +159,23 @@ It must be noted that the obtained discrepancies in loss values are not very sig
 
 | Postprocessing	| Training loss	| Validation loss	|
 |-----------------------|---------------|-----------------------|
-| IR			| 610.90	| 34.775		|
-| None			| 623.05	| 35.434		|
-| IR + UMF 		| 626.42	| 35.426		|
-| UMF			| 618.95	| 34.993		|
+| [IR](https://user-images.githubusercontent.com/61045673/163428345-eb36f3f6-f0bd-4fe3-ad8b-f12de7592e9e.mp4)			| 610.90	| 34.775		|
+| [None](https://user-images.githubusercontent.com/61045673/163428482-1f53a157-de2b-4a03-8e14-5d526eca979c.mp4)		| 623.05	| 35.434		|
+| [IR + UMF](https://user-images.githubusercontent.com/61045673/163428527-c1f7120d-d0ed-46cb-8d6f-fad144dafec2.mp4) 		| 626.42	| 35.426		|
+| [UMF](https://user-images.githubusercontent.com/61045673/163428569-632f75d0-ae17-4411-85f2-79bd25527b7e.mp4)			| 618.95	| 34.993		|
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 ## Conclusion
