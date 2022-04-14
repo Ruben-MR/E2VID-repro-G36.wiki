@@ -130,26 +130,10 @@ Once we obtained a system that produced interpretable images, we tried to see wh
 | Sequence Length       | Training loss	| Validation loss	|
 |-----------------------|---------------|-----------------------|
 | [8](https://user-images.githubusercontent.com/61045673/163201732-64e918a0-288a-4a7c-8ce3-02391c3b99ba.mp4)			| 610.90	| 34.775		|
-| [12](https://user-images.githubusercontent.com/61045673/163435294-e0d8798f-3a7c-477a-b76e-b645b3cee30f.mp4)			| 627.40	| 35.290		|
-| [16]()    		| 628.89        | 35.170		|
-| [20]()			| 643.46	| 35.110		|
-| [34]()			| 662.61	| 36.410		|
-
-
-
-https://user-images.githubusercontent.com/61045673/163435437-38bf9d41-5ac6-40fb-bdbd-c29e277faad8.mp4
-
-
-https://user-images.githubusercontent.com/61045673/163435486-3abc9428-90a7-43dd-967b-39843bb471da.mp4
-
-
-https://user-images.githubusercontent.com/61045673/163435538-fe70adab-1828-4cc3-8e5b-1e3e933a13f1.mp4
-
-
-https://user-images.githubusercontent.com/61045673/163435555-dccb45a6-741b-43ee-bbf0-5f3d2f7ec469.mp4
-
-
-
+| [12](https://user-images.githubusercontent.com/32171451/163448710-2720d055-628d-4b62-870b-af72287c9f8c.mp4)			| 627.40	| 35.290		|
+| [16](https://user-images.githubusercontent.com/32171451/163448717-7053d2dc-1ebb-40ff-8a62-fd606f00b0d8.mp4)    		| 628.89        | 35.170		|
+| [20](https://user-images.githubusercontent.com/32171451/163448739-2400ff98-f11f-4469-90a0-0097decf6789.mp4)			| 643.46	| 35.110		|
+| [34](https://user-images.githubusercontent.com/32171451/163448744-d2ff321a-e8cd-4f9c-860c-7de6697c5825.mp4)			| 662.61	| 36.410		|
 
 ### Robustness to learning rate
 
@@ -172,10 +156,10 @@ It must be noted that the obtained discrepancies in loss values are not very sig
 
 | Postprocessing	| Training loss	| Validation loss	|
 |-----------------------|---------------|-----------------------|
-| [IR](https://user-images.githubusercontent.com/61045673/163428345-eb36f3f6-f0bd-4fe3-ad8b-f12de7592e9e.mp4)	| 610.90	| 34.775		|
-| [None](https://user-images.githubusercontent.com/61045673/163428482-1f53a157-de2b-4a03-8e14-5d526eca979c.mp4)	| 623.05	| 35.434		|
-| [IR + UMF](https://user-images.githubusercontent.com/61045673/163428527-c1f7120d-d0ed-46cb-8d6f-fad144dafec2.mp4) | 626.42	| 35.426		|
-| [UMF](https://user-images.githubusercontent.com/61045673/163428569-632f75d0-ae17-4411-85f2-79bd25527b7e.mp4)	| 618.95	| 34.993		|
+| [IR](https://user-images.githubusercontent.com/32171451/163448969-224274fe-9f91-42c6-9dc0-379c5c59ae07.mp4)	| 610.90	| 34.775		|
+| [None](https://user-images.githubusercontent.com/32171451/163448976-e5e02d04-e22b-45f5-a3ad-e8f336d5bcc7.mp4)	| 623.05	| 35.434		|
+| [IR + UMF](https://user-images.githubusercontent.com/32171451/163448984-ccbcf894-a1a5-4ca4-b9bf-4dada636b678.mp4) | 626.42	| 35.426		|
+| [UMF](https://user-images.githubusercontent.com/32171451/163448991-f918267b-76d9-4194-98be-efabf8e4aa14.mp4)	| 618.95	| 34.993		|
 
 ## Conclusion
 
