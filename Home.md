@@ -106,6 +106,9 @@ compute the outputs `I_predict` (`\hat{I_k}` in the Fig.) as well as the current
 ![Network](https://github.com/Ruben-MR/E2VID-repro-G36/blob/main/Images_for_wiki/Training.png)
 Fig. 2 Training pipeline described in the [paper](https://arxiv.org/abs/1906.07165)
 
+
+### Other remarks
+
 During the implementation of the training loop we encountered a number of problems that we would like to mention:
 
 - Fristly, we tried to integrate the preprocessing and rescaling functions ([EventPreprocessor](https://github.com/uzh-rpg/rpg_e2vid/blob/master/utils/inference_utils.py#L56) and [Intensity Rescaler](https://github.com/uzh-rpg/rpg_e2vid/blob/master/utils/inference_utils.py#L112)) in the training loop. In doing so, we found out that the latter converted the rescaled images into unsigned char datatype and so, modifications had to be done to preserve the datatype for the loss computation. We suppose that such conversion was introduced for image plotting in the demonstration script. However, this hampered its use (without modification) for training the network.
@@ -114,13 +117,13 @@ During the implementation of the training loop we encountered a number of proble
 
 - Thirdly, we attempted to make a run over the data trying to use as much information from the dataset as the original authors. To do so, we attempted to make use of the information from the first 40 frames of each sequence by loading them as 5 sub-sequences of 8 frames and a shift of 8 (see [Loading the data](#loading-the-data)). We encountered that one of the sequences was actually 36 frames long, which interrupted the training process and raised the question about how the authors handled this exception in the original training process.
 
-### Results
+## Results
 
 We performed our experiments using a reduced setup/recipe to that of the authors. In the original paper, the network was unrolled for 40 time steps and trained for a total of 160 epochs, performing additional data augmentation techniques such as random cropping, random rotations and random flipping. Due to the time constraints and the hardware limitations, we performed most of our experiments with a sequence length of 8 time steps and trained for 60 epochs, which resulted in training times of 12-24 hours depending on the hardware. 
 
 Once we obtained a system that produced interpretable images, we tried to see whether different learning rates and post-processing objects would alter the performance of the results. Additionally, we tried to improve the quality of our reconstruction by increasing the length of the sequence, for which we rented a GPU on a public server. Despite all our efforts, however, we did not succeed at recreating the level of detail of the original authors, nor managed to remove some additional artifacts from the reconstruction.
 
-#### Performance variations depending on unrolling length
+### Performance variations depending on unrolling length
 
 
 
@@ -148,7 +151,7 @@ https://user-images.githubusercontent.com/61045673/163435555-dccb45a6-741b-43ee-
 
 
 
-#### Robustness to learning rate
+### Robustness to learning rate
 
 It was observed that the learning rate had a small effect on the loss, as it can be observed in the table below. The differences can be appreciated more in the corresponding videos. Smaller learning rates result in higher contrast images but showing slightly more bleeding effects and ghosting, while larger learning rates result in more saturated images, in which it is more difficult to distinguish the shapes of the objects. The learning rate chosen by the authors, therefore, seemed to be close to a "sweet spot" in which the contrast was sufficient to distinguish objects but not small enough so as to incur in bleeding edges or ghosting.
 
@@ -161,7 +164,7 @@ It was observed that the learning rate had a small effect on the loss, as it can
 | [LR 0.00001](https://user-images.githubusercontent.com/61045673/163201830-9931a404-bb63-4c7f-b585-b9896c94de46.mp4)| 854.43	| 46.131		|
 | [LR 0.00003](https://user-images.githubusercontent.com/61045673/163201885-6251928b-93b0-432e-853b-f988775deea5.mp4)| 739.28	| 40.911		|
 
-#### Performance variations with respect to the post-processing blocks
+### Performance variations with respect to the post-processing blocks
 
 When it comes to changes in the performance according to different post-processing applications, no particular differences could be noticed from observing the recreated videos. Quantitatively, when looking at the loss scores for each method, the best form of postprocessing seems to be the application of the intensity rescaler (IR), as can be seen in the table below. Adding the Unsharp Mask Filter (UMF) seems to systematically increase the loss (although, by a very small amount).
 
@@ -174,20 +177,35 @@ It must be noted that the obtained discrepancies in loss values are not very sig
 | [IR + UMF](https://user-images.githubusercontent.com/61045673/163428527-c1f7120d-d0ed-46cb-8d6f-fad144dafec2.mp4) | 626.42	| 35.426		|
 | [UMF](https://user-images.githubusercontent.com/61045673/163428569-632f75d0-ae17-4411-85f2-79bd25527b7e.mp4)	| 618.95	| 34.993		|
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## Conclusion
 
+
+## Work distribution
+
+Rubén Martín Rodríguez
+
+- Organization and coordination
+- Documentation on existing code
+- Network instantiation and train setup scripts
+- Flow map and reconstruction loss definition
+- Debugging and modifications to training loop and dataset classes
+- Blog creation and development
+- Repository maintenance
+- Experiments on post-processing effects
+
+Paul Féry
+
+- Dataset parsing
+- Sequence loader and Dataset Class creation
+- Experiments on sequence length robustness
+- Assistance in documentation and blog creation
+- Video creation and recording
+
+Xinjie Liu
+
+- Training loop definition
+- Reconstruction loss definition
+- Padding input functions
+- Description of training loop for documentation
+- Experiments on sequence length performance
 
