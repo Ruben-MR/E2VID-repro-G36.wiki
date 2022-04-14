@@ -130,18 +130,26 @@ Once we obtained a system that produced interpretable images, we tried to see wh
 
 #### Performance variations depending on unrolling length
 
-
+| Sequence Length       | Training loss	| Validation loss	|
+|-----------------------|---------------|-----------------------|
+| 8			| 610.90	| 34.775		|
+| 12			| 627.40	| 35.290		|
+| 16    		| 628.89        | 35.170		|
+| 20			| 643.46	| 35.110		|
+| 34			| 662.61	| 36.410		|
 
 #### Robustness to learning rate
 
 It was observed that the learning rate had a small effect on the loss, as it can be observed in the table below. The differences can be appreciated more in the corresponding videos. Smaller learning rates result in higher contrast images but showing slightly more bleeding effects and ghosting, while larger learning rates result in more saturated images, in which it is more difficult to distinguish the shapes of the objects. The learning rate chosen by the authors, therefore, seemed to be close to a "sweet spot" in which the contrast was sufficient to distinguish objects but not small enough so as to incur in bleeding edges or ghosting.
 
-[LR 0.001](https://user-images.githubusercontent.com/61045673/163201368-c4ba8099-a564-4d33-86dd-dbafcc84f310.mp4)
-[LR 0.003](https://user-images.githubusercontent.com/61045673/163201417-fa4b1754-4560-46b8-9a41-5051769d9686.mp4)
-[LR 0.0001](https://user-images.githubusercontent.com/61045673/163201732-64e918a0-288a-4a7c-8ce3-02391c3b99ba.mp4)
-[LR 0.0003](https://user-images.githubusercontent.com/61045673/163201774-fa7ad8a8-5a33-40cd-bfbf-9c725a2094bf.mp4)
-[LR 0.00001](https://user-images.githubusercontent.com/61045673/163201830-9931a404-bb63-4c7f-b585-b9896c94de46.mp4)
-[LR 0.00003](https://user-images.githubusercontent.com/61045673/163201885-6251928b-93b0-432e-853b-f988775deea5.mp4)
+| Learning rate         | Training loss	| Validation loss	|
+|-----------------------|---------------|-----------------------|
+| [LR 0.001](https://user-images.githubusercontent.com/61045673/163201368-c4ba8099-a564-4d33-86dd-dbafcc84f310.mp4) | 618.67	| 34.288		|
+| [LR 0.003](https://user-images.githubusercontent.com/61045673/163201417-fa4b1754-4560-46b8-9a41-5051769d9686.mp4)| 708.24	| 37.238		|
+| [LR 0.0001](https://user-images.githubusercontent.com/61045673/163201732-64e918a0-288a-4a7c-8ce3-02391c3b99ba.mp4)| 610.90	| 34.775		|
+| [LR 0.0003](https://user-images.githubusercontent.com/61045673/163201774-fa7ad8a8-5a33-40cd-bfbf-9c725a2094bf.mp4)| 604.03	| 34.185		|
+| [LR 0.00001](https://user-images.githubusercontent.com/61045673/163201830-9931a404-bb63-4c7f-b585-b9896c94de46.mp4)| 854.43	| 46.131		|
+| [LR 0.00003](https://user-images.githubusercontent.com/61045673/163201885-6251928b-93b0-432e-853b-f988775deea5.mp4)| 739.28	| 40.911		|
 
 #### Performance variations with respect to the post-processing blocks
 
